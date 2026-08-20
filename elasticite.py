@@ -102,6 +102,7 @@ def simuler(res: pd.DataFrame) -> pd.DataFrame:
 
 
 # --- 5. Planche 2 : naïf vs corrigé (l'histoire du flagship) --------------
+# --- 5. Planche 2 : naïf vs corrigé (l'histoire du flagship) --------------
 def planche_comparaison(res: pd.DataFrame) -> None:
     d = res.sort_values("elast_corr")
     y = np.arange(len(d)); h = 0.38
@@ -116,15 +117,15 @@ def planche_comparaison(res: pd.DataFrame) -> None:
     ax.set_title("Le modèle naïf ment : plusieurs élasticités positives.\n"
                  "Les effets fixes produit rétablissent le signe.",
                  fontweight="bold")
-    ax.legend(frameon=False, loc="lower right")
-
-    # >>> les deux lignes à insérer, juste avant tight_layout <
     ax.set_xlim(left=min(-1.5, d["elast_corr"].min() - 0.3))
-    ax.text(0.01, 0.02, "Magnitudes élevées = élasticité promotionnelle "
-            "(variations de prix intra-produit ≈ promos)",
-            transform=ax.transAxes, fontsize=8, color=GREY, style="italic")
+    ax.legend(frameon=False, loc="upper left")           # zone vide = haut-gauche
 
     fig.tight_layout()
+    fig.subplots_adjust(bottom=0.16)                     # place pour la note
+    fig.text(0.5, 0.03, "Magnitudes élevées = élasticité promotionnelle "
+             "(variations de prix intra-produit ≈ promos)",
+             ha="center", fontsize=8, color=GREY, style="italic")
+
     out = FIG_DIR / "02_elasticite_naif_vs_corrige.png"
     fig.savefig(out, bbox_inches="tight"); print(f"Planche : {out}")
 
